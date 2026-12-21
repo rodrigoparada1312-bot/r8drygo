@@ -239,7 +239,9 @@ var CLIPS=[
  {id:"1206576355",t:"trial alto verano",o:"H",home:true,ho:15,th:VC+"2175456451-22c402e931f54e43887a881b17dca489fd0931766934c939146e7dd8976cfbb2-d_640"},
  {id:"1206567763",t:"jack & jones ddp 3",o:"H",home:true,ho:16,th:VC+"2175445044-d6f053e3df47fec9e81e4792037204b5182b65135d9d7eef134407e02a9cdd22-d_640"},
  {id:"1206581203",t:"abc verano 2025",o:"H",home:true,ho:17,th:VC+"2175462918-4e61c125d6aa11860c352bcdf1de45ca9077f354349b988cd8fa54ab8992c55b-d_640"},
- {id:"1247987766",t:"palosanto",o:"H",home:true,ho:-6,th:"/img/palosanto-cover.jpg"}
+ {id:"1247987766",t:"palosanto",o:"H",home:true,ho:-6,th:"/img/palosanto-cover.jpg"},
+ {id:"1256507446",t:"marquis riviera",o:"H",home:true,ho:-5.6,cats:["COMERCIAL"],th:VC+"2239439163-0f648bcc9efe3c31e787c18ffd179a9ca4ac631ebf6c34a6bb7139c7c575e6d4-d_640"},
+ {id:"1250423232",t:"marquis tropical",o:"H",home:true,ho:-5.5,cats:["COMERCIAL"],th:VC+"2231057036-afa87a5e1d3297d4eb946c7ed7db472afdfad6b82f4a856a64aea7c1f6eaccb0-d_640"}
 ];
 function homeClips(){return CLIPS.filter(function(c){return c.home;}).sort(function(a,b){return a.ho-b.ho;});}
 
@@ -308,6 +310,7 @@ async function render(){
     P.forEach(function(p,pi){if(aF==="ALL"){if(p.cat==="AUTORAL")return;}else if(p.cat!==aF)return;items.push({type:"photo",pi:pi});});
     if(aF==="ALL"){var hc=homeClips().filter(function(c){return c.id!=="1247987766";});if(hc.length){var total=items.length+hc.length;for(var k=0;k<hc.length;k++){var pos=Math.round((k+1)*total/(hc.length+1));if(pos>items.length)pos=items.length;items.splice(pos,0,{type:"clip",clip:hc[k]});}}}
   }
+  if(VIEW!=="video"&&aF!=="ALL"){var cc2=CLIPS.filter(function(c){return (c.cats||[]).indexOf(aF)>=0;});if(cc2.length){var tot2=items.length+cc2.length;for(var k2=0;k2<cc2.length;k2++){var ps2=Math.round((k2+1)*tot2/(cc2.length+1));if(ps2>items.length)ps2=items.length;items.splice(ps2,0,{type:"clip",clip:cc2[k2]});}}}
   if(VIEW!=="video"&&aF==="ALL"){var pc=CLIPS.filter(function(c){return c.id==="1247987766";})[0];if(pc)items.unshift({type:"clip",clip:pc});}
   if(!items.length){stage.innerHTML='<div id="empty">sin resultados.</div>';return;}
   var built=items.map(function(it){var el=(it.type==="photo")?photoCell(P[it.pi],it.pi):clipCell(it.clip);return {el:el,img:el.querySelector("img")};});
