@@ -298,7 +298,7 @@ function buildIndex(){
 }
 
 /* ====== MAIN GRID (columnas round-robin, mismo orden que el index) ====== */
-function colCount(){return window.innerWidth<=640?1:(window.innerWidth<=1100?2:3);}
+function colCount(){return window.innerWidth<=1100?2:3;}
 
 var _renderId=0;
 function _ratioOf(src){return new Promise(function(res){var im=new Image();var done=false;function d(v){if(done)return;done=true;res(v);}im.onload=function(){d(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.8);};im.onerror=function(){d(0.8);};setTimeout(function(){d(0.8);},4000);im.src=src;});}
